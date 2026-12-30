@@ -41,12 +41,13 @@
   <div class="modal-back" id="settingsModal"><div class="modal"><h2>Настроить связь</h2><p>Вставь URL и anon key своего бесплатного проекта Supabase. Они сохранятся только в этом браузере. Пошаговая инструкция — в README.md.</p><label for="supabaseUrl">Project URL</label><input class="field" id="supabaseUrl" placeholder="https://xxxx.supabase.co"><label for="supabaseKey">Publishable / anon key</label><input class="field" id="supabaseKey" placeholder="eyJ…" autocomplete="off"><label for="displayName">Как тебя называть</label><input class="field" id="displayName" placeholder="Например, Аня" maxlength="24"><div class="modal-foot"><button class="ghost" id="closeSettings">Закрыть</button><button class="primary" id="saveSettings">Сохранить и подключить</button></div></div></div>
   <script src="https://www.youtube.com/iframe_api"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
   <script>
   (()=>{
     const $=s=>document.querySelector(s), params=new URLSearchParams(location.search);
     const rand=()=>Math.random().toString(36).slice(2,8).toUpperCase();
     let room=params.get('room')||rand(); if(!params.get('room')){params.set('room',room);history.replaceState(null,'','?'+params)}
-    $('#roomCode').textContent=room; let cfg=JSON.parse(localStorage.getItem('nearby-config')||'{}'); let channel=null, player=null, playerReady=false, lastRemote=0, syncing=false, name=cfg.name||'Ты', external='';
+    $('#roomCode').textContent=room; let savedCfg=JSON.parse(localStorage.getItem('nearby-config')||'{}'); let cfg={...window.NEARBY_CONFIG,...savedCfg}; let channel=null, player=null, playerReady=false, lastRemote=0, syncing=false, name=cfg.name||'Ты', external='';
     $('#myName').textContent=name; $('#displayName').value=name; $('#supabaseUrl').value=cfg.url||''; $('#supabaseKey').value=cfg.key||'';
     function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2400)}
     function isUrl(s){try{const u=new URL(s);return u.protocol==='https:'||u.protocol==='http:'}catch{return false}}
