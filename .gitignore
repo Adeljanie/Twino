@@ -1,0 +1,18 @@
+# Local credentials and environment configuration
+.env
+.env.*
+!.env.example
+supabase/.temp/
+
+# Local development output
+node_modules/
+dist/
+build/
+.DS_Store
+Thumbs.db
+*.log
+
+# Editor and operating-system files
+.vscode/
+.idea/
+Desktop.ini

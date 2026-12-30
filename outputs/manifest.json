@@ -1,0 +1,10 @@
+{
+  "name": "рядом — смотрим вместе",
+  "short_name": "рядом",
+  "description": "Приватная комната для совместного просмотра и общения",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#111219",
+  "theme_color": "#111219",
+  "icons": []
+}
