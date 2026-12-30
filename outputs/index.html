@@ -3,71 +3,3038 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#111219">
-  <meta name="description" content="Приватная комната для совместного просмотра и общения">
-  <link rel="manifest" href="manifest.json">
-  <title>Рядом — смотрим вместе</title>
+  <meta name="theme-color" content="#0b0d14">
+  <meta name="description" content="Приватная комната для совместного просмотра вдвоём">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <script src="./config.js"></script>
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.json">
+  <title>Twino</title>
   <style>
-    :root{color-scheme:dark;--bg:#111219;--panel:#1a1b25;--panel2:#21232f;--line:#303240;--text:#f7f4f1;--muted:#a6a6b3;--pink:#ff6d91;--peach:#ffb47d;--green:#89e2bd;--radius:22px}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% -10%,#543345 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,input{font:inherit}button{color:inherit;cursor:pointer}.shell{max-width:1180px;margin:auto;padding:26px 26px 46px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:15px;background:linear-gradient(135deg,var(--pink),#bd83ff);display:grid;place-items:center;font-size:21px;box-shadow:0 8px 25px #ff6d9144}.brand strong{font-size:19px;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:10px}.pill,.ghost,.primary,.iconbtn{border:1px solid var(--line);background:#20212b;border-radius:13px;padding:10px 14px}.pill{color:#ddd;font-size:13px}.primary{border:0;color:#211821;font-weight:750;background:linear-gradient(120deg,var(--pink),var(--peach));padding:12px 17px;box-shadow:0 8px 25px #ff799022}.ghost:hover,.iconbtn:hover{border-color:#686a7c}.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.8fr);gap:22px}.left,.right{min-width:0}.card{background:linear-gradient(160deg,#1b1c26,#181922);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}.hero{padding:22px 24px 20px;display:flex;justify-content:space-between;align-items:center;gap:20px}.eyebrow{color:var(--pink);font-size:12px;font-weight:750;letter-spacing:.11em;text-transform:uppercase}.hero h1{font-size:28px;line-height:1.13;margin:7px 0 7px;letter-spacing:-.035em}.sub{color:var(--muted);margin:0}.invite{display:flex;align-items:center;gap:9px;flex-shrink:0}.code{font:700 13px ui-monospace,monospace;color:#fff;background:#292a36;border:1px solid #3a3b4a;padding:10px 12px;border-radius:11px;letter-spacing:.12em}.video-wrap{position:relative;background:#090a0f;aspect-ratio:16/9;display:grid;place-items:center}.video-wrap iframe{width:100%;height:100%;border:0;position:absolute;inset:0}.placeholder{text-align:center;padding:28px;color:var(--muted)}.playmark{margin:0 auto 12px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#29232e;color:var(--pink);font-size:22px}.placeholder strong{display:block;color:#e9e7ea}.video-controls{display:flex;gap:10px;padding:15px 18px;border-top:1px solid var(--line);align-items:center;flex-wrap:wrap}.video-controls input{flex:1;min-width:210px}.small{font-size:12px;color:var(--muted)}.inputrow{display:flex;gap:9px;padding:0 18px 17px}.field{min-width:0;flex:1;background:#111219;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 13px;outline:none}.field:focus{border-color:#a25e85}.section{padding:19px 20px}.section+.section{border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.section-head h2{font-size:15px;margin:0}.badge{font-size:11px;color:var(--green);background:#20352e;padding:5px 8px;border-radius:8px}.people{display:flex;gap:11px;align-items:center}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#573746;color:#ffd5df;font-weight:700}.avatar.you{background:#3d3359;color:#e2d2ff}.person{font-size:13px}.person small{display:block;color:var(--muted);font-size:11px}.person+.avatar{margin-left:8px}.chat{height:300px;display:flex;flex-direction:column}.messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:4px 0}.msg{background:#242530;border-radius:13px;padding:9px 11px;max-width:94%;font-size:13px;overflow-wrap:anywhere}.msg b{font-size:11px;color:var(--peach);display:block;margin-bottom:2px}.msg.self{align-self:flex-end;background:#392837}.msg.self b{color:#ff9db5}.chat-input{display:flex;gap:8px;margin-top:9px}.chat-input .field{padding:10px 11px}.quick{display:flex;gap:7px;margin-top:11px}.quick button{border:1px solid var(--line);background:#242530;border-radius:11px;padding:6px 10px}.external{display:flex;gap:8px}.external .field{padding:10px 11px}.notice{font-size:12px;color:#b5b4c0;margin-top:10px}.notice a{color:#ffabc1}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#f6e8ed;color:#241923;padding:11px 16px;border-radius:12px;box-shadow:0 10px 35px #0007;transition:.2s;z-index:10}.toast.on{opacity:1;transform:translate(-50%,0)}.modal-back{position:fixed;inset:0;background:#07070bbb;display:none;place-items:center;padding:18px;z-index:5}.modal-back.open{display:grid}.modal{width:min(520px,100%);background:#1d1e29;border:1px solid #393a49;border-radius:20px;padding:22px;box-shadow:0 25px 70px #0009}.modal h2{margin:0 0 9px}.modal p{color:var(--muted);font-size:13px}.modal label{display:block;font-size:12px;color:#c5c4ce;margin:15px 0 6px}.modal .field{width:100%}.modal-foot{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}.state{font-size:11px;color:var(--muted)}.state.connected{color:var(--green)}.footer{color:#777984;font-size:11px;text-align:center;margin-top:20px}
-    @media(max-width:780px){.shell{padding:17px 14px 35px}.grid{grid-template-columns:1fr}.hero{padding:18px;align-items:flex-start;flex-direction:column}.hero h1{font-size:24px}.right{display:grid;grid-template-columns:1fr}.chat{height:250px}.top{margin-bottom:17px}.pill{display:none}}
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d14;
+      --surface: #121520;
+      --surface-2: #171b29;
+      --surface-3: #1f2436;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #eef0f6;
+      --muted: #8b93a7;
+      --subtle: #5d6579;
+      --accent: #6366f1;
+      --accent-hover: #5254e8;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+      --accent-text: #a5b4fc;
+      --online: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --header-h: 60px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
+    }
+
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .app {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 20px;
+      padding-top: env(safe-area-inset-top);
+      background: rgba(11, 13, 20, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .room-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .code-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .code-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+
+    .code-btn svg {
+      width: 13px;
+      height: 13px;
+      color: var(--muted);
+    }
+
+    .presence-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 32px;
+      padding: 0 10px 0 6px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      transition: border-color 0.15s;
+    }
+
+    .presence-pill:hover {
+      border-color: var(--border-strong);
+    }
+
+    .avatars {
+      display: flex;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--surface-3);
+      color: var(--text);
+      border: 2px solid var(--surface);
+      position: relative;
+      text-transform: uppercase;
+    }
+
+    .avatar + .avatar {
+      margin-left: -6px;
+    }
+
+    .avatar.me {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #fff;
+    }
+
+    .avatar.empty {
+      background: transparent;
+      border: 1.5px dashed var(--subtle);
+      color: var(--subtle);
+    }
+
+    .avatar.online::after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--online);
+      border: 1.5px solid var(--surface);
+    }
+
+    .presence-count {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .presence-pill.full .presence-count {
+      color: var(--online);
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn.danger {
+      background: rgba(248, 113, 113, 0.12);
+      border-color: rgba(248, 113, 113, 0.28);
+      color: #fca5a5;
+    }
+
+    .btn.danger:hover {
+      background: rgba(248, 113, 113, 0.2);
+    }
+
+    .btn.icon-only {
+      width: 34px;
+      padding: 0;
+    }
+
+    .btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(99, 102, 241, 0.35);
+      color: var(--accent-text);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px 20px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    body.theater .workspace {
+      max-width: 1600px;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.theater .stage-wrap {
+      max-height: 76dvh;
+    }
+
+    body.theater .chat-panel {
+      height: 360px;
+    }
+
+    /* Left: Player column */
+    .player-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stage-outer {
+      position: relative;
+      border-radius: var(--radius);
+    }
+
+    .stage-outer::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 28px;
+      background: radial-gradient(60% 55% at 50% 45%, rgba(99, 102, 241, 0.20), rgba(79, 70, 229, 0.06) 55%, transparent 78%);
+      filter: blur(26px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 0;
+    }
+
+    body[data-glow="on"] .stage-outer::before {
+      opacity: 1;
+    }
+
+    .stage-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #06070c;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+
+    .stage-slot {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+
+    .stage-slot.visible {
+      display: block;
+    }
+
+    .stage-slot iframe,
+    .stage-slot video,
+    .stage-slot #ytMount {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #000;
+    }
+
+    .stage-slot video {
+      object-fit: contain;
+    }
+
+    /* Empty state */
+    .stage-empty {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 28px 20px;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .stage-empty.hidden { display: none; }
+
+    .stage-empty h2 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .stage-empty p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .quick-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(23, 27, 41, 0.85);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .tile:hover {
+      border-color: rgba(99, 102, 241, 0.45);
+      background: rgba(99, 102, 241, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .tile svg {
+      width: 20px;
+      height: 20px;
+      color: var(--accent-text);
+    }
+
+    /* External / Error overlays inside stage */
+    .stage-card {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: rgba(9, 11, 18, 0.94);
+      gap: 10px;
+    }
+
+    .stage-card.visible { display: flex; }
+
+    .stage-card .sc-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--accent-text);
+    }
+
+    .stage-card .sc-icon.err {
+      color: var(--danger);
+      border-color: rgba(248, 113, 113, 0.28);
+      background: rgba(248, 113, 113, 0.08);
+    }
+
+    .stage-card h3 {
+      margin: 2px 0 0;
+      font-size: 15px;
+      font-weight: 600;
+      max-width: 90%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .stage-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 420px;
+    }
+
+    .stage-card .sc-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Autoplay unlock pill */
+    .floating-action {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      display: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .floating-action.visible { display: inline-flex; }
+
+    /* Live indicator badge */
+    .live-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 5;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: rgba(11, 13, 20, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .live-badge.visible { display: inline-flex; }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--danger);
+    }
+
+    /* Floating reactions layer */
+    .reactions-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 7;
+    }
+
+    .reaction-pop {
+      position: absolute;
+      bottom: 16px;
+      right: 24px;
+      font-size: 26px;
+      line-height: 1;
+      opacity: 0;
+      animation: floatUp 1.75s cubic-bezier(0.22, 0.85, 0.32, 1) forwards;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+    }
+
+    @keyframes floatUp {
+      0% { transform: translate(var(--dx, 0px), 10px) scale(0.7); opacity: 0; }
+      14% { transform: translate(var(--dx, 0px), -14px) scale(1.1); opacity: 1; }
+      80% { opacity: 0.9; }
+      100% { transform: translate(calc(var(--dx, 0px) * 1.6), -135px) scale(0.95); opacity: 0; }
+    }
+
+    /* Control Deck below player */
+    .deck {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .deck-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .tab:hover { color: var(--text); }
+
+    .tab.active {
+      background: var(--surface-3);
+      color: var(--text);
+    }
+
+    .tab svg { width: 14px; height: 14px; }
+
+    .deck-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .sync-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--subtle);
+      flex-shrink: 0;
+    }
+
+    .dot.ok { background: var(--online); }
+    .dot.warn { background: var(--warn); }
+    .dot.err { background: var(--danger); }
+
+    .deck-row {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .deck-row.visible { display: flex; }
+
+    .input {
+      flex: 1;
+      min-width: 180px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+    }
+
+    .input::placeholder {
+      color: var(--subtle);
+    }
+
+    .file-info {
+      flex: 1;
+      min-width: 160px;
+      font-size: 12.5px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .file-info strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .mini-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .playback-tools {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .playback-tools.visible { display: flex; }
+
+    /* Right: Chat column */
+    .chat-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - var(--header-h) - 42px);
+      min-height: 400px;
+      max-height: 760px;
+      overflow: hidden;
+    }
+
+    .chat-head {
+      height: 46px;
+      padding: 0 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .chat-head h2 {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .conn-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 7px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .conn-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      overscroll-behavior: contain;
+    }
+
+    .messages::-webkit-scrollbar { width: 6px; }
+    .messages::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 99px; }
+
+    .chat-empty {
+      margin: auto;
+      color: var(--subtle);
+      font-size: 12.5px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .msg-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      max-width: 86%;
+      margin-top: 8px;
+    }
+
+    .msg-group.first { margin-top: 0; }
+
+    .msg-group.self {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 3px;
+      padding: 0 2px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .msg-meta strong {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .msg-group.self .msg-meta strong {
+      color: var(--accent-text);
+    }
+
+    .msg-bubble {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 13px;
+      border-top-left-radius: 5px;
+      font-size: 13.5px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .msg-group.self .msg-bubble {
+      background: var(--accent);
+      border-color: transparent;
+      color: #fff;
+      border-top-left-radius: 13px;
+      border-top-right-radius: 5px;
+    }
+
+    .msg-bubble + .msg-bubble {
+      margin-top: 3px;
+    }
+
+    .sys-line {
+      align-self: center;
+      margin: 8px 0 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    .chat-foot {
+      border-top: 1px solid var(--border);
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+
+    .react-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .react-btn {
+      height: 28px;
+      min-width: 32px;
+      padding: 0 7px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      font-size: 15px;
+      line-height: 1;
+      transition: background 0.12s, border-color 0.12s, transform 0.08s;
+    }
+
+    .react-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+
+    .react-btn:active { transform: scale(0.92); }
+
+    .chat-form {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .chat-form .input {
+      min-width: 0;
+      height: 36px;
+      font-size: 13.5px;
+    }
+
+    /* Modals & Overlays */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(5, 6, 10, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .overlay.open { display: grid; }
+
+    .modal {
+      width: min(440px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .modal p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field .input {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+    }
+
+    .pass-wrap .input {
+      padding-right: 40px;
+    }
+
+    .pass-toggle {
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+    }
+
+    .pass-toggle:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .pass-toggle svg { width: 15px; height: 15px; }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      font-size: 13px;
+    }
+
+    .switch {
+      position: relative;
+      width: 36px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      left: 2px;
+      top: 2px;
+      border-radius: 50%;
+      background: var(--text);
+      transition: transform 0.18s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--accent);
+      border-color: transparent;
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(16px);
+    }
+
+    .hint-details {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hint-details summary {
+      cursor: pointer;
+      color: var(--accent-text);
+      user-select: none;
+      width: fit-content;
+    }
+
+    .hint-details p {
+      margin: 8px 0 0;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .form-err {
+      display: none;
+      margin: 0 0 12px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      color: #fca5a5;
+      font-size: 12.5px;
+    }
+
+    .form-err.visible { display: block; }
+
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .modal-foot-right {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .link-btn {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .link-btn:hover { color: var(--danger); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 14px);
+      opacity: 0;
+      pointer-events: none;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #1d2233;
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      font-size: 13px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.18s, transform 0.18s;
+      z-index: 120;
+      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.on {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 0 calc(14px + env(safe-area-inset-bottom));
+        gap: 10px;
+      }
+
+      .topbar {
+        padding: 0 12px;
+        height: 54px;
+      }
+
+      .player-col {
+        gap: 8px;
+      }
+
+      .stage-outer {
+        position: sticky;
+        top: 54px;
+        z-index: 25;
+        border-radius: 0;
+        background: var(--bg);
+      }
+
+      .stage-outer::before { display: none; }
+
+      .stage-wrap {
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        border-top: 0;
+      }
+
+      .deck {
+        margin: 0 10px;
+        padding: 10px;
+      }
+
+      .chat-panel {
+        margin: 0 10px;
+        height: auto;
+        min-height: 360px;
+        max-height: none;
+      }
+
+      .messages {
+        min-height: 220px;
+        max-height: 50dvh;
+      }
+
+      .theater-btn { display: none; }
+
+      .input, .chat-form .input {
+        font-size: 16px;
+      }
+
+      .quick-tiles {
+        gap: 7px;
+      }
+
+      .tile {
+        padding: 11px 6px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .brand-name { display: none; }
+      .invite-label { display: none; }
+      .btn.invite-btn {
+        width: 34px;
+        padding: 0;
+      }
+      .code-btn {
+        padding: 0 8px;
+        font-size: 11.5px;
+      }
+      .presence-pill {
+        padding: 0 8px 0 5px;
+        gap: 6px;
+      }
+      .stage-empty p {
+        margin-bottom: 12px;
+      }
+      .stage-empty {
+        padding: 16px 12px;
+      }
+    }
   </style>
 </head>
-<body>
-  <main class="shell">
-    <header class="top">
-      <div class="brand"><div class="logo">♡</div><div><strong>рядом</strong><small>ваши вечера вдвоём</small></div></div>
-      <div class="top-actions"><span class="pill">🔒 Приватная комната</span><button class="ghost" id="settingsBtn">⚙ Настройки</button></div>
-    </header>
-    <div class="grid">
-      <section class="left">
-        <div class="card">
-          <div class="hero"><div><div class="eyebrow">комната для двоих</div><h1>Сегодня смотрим вместе</h1><p class="sub">Выберите видео и нажмите «Смотреть»</p></div><div class="invite"><span class="code" id="roomCode">----</span><button class="primary" id="shareBtn">Позвать её ↗</button></div></div>
-          <div class="video-wrap" id="videoWrap"><div class="placeholder"><div class="playmark">▶</div><strong>Здесь появится ваше видео</strong><span class="small">Вставь ссылку на YouTube ниже</span></div></div>
-          <div class="video-controls"><button class="primary" id="playBtn">▶ Смотреть вместе</button><button class="ghost" id="pauseBtn">Ⅱ Пауза</button><span class="small" id="syncHint">Ожидаем ссылку на видео</span></div>
-          <div class="inputrow"><input class="field" id="videoUrl" placeholder="Ссылка на YouTube или сайт с видео"><button class="ghost" id="loadBtn">Добавить</button></div>
+<body data-glow="on">
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="./" id="brandLink" aria-label="Twino">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#818cf8"/>
+              <stop offset="100%" stop-color="#4f46e5"/>
+            </linearGradient>
+            <clipPath id="logoClip">
+              <rect x="14" y="18" width="22" height="28" rx="6"/>
+            </clipPath>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="#171b29"/>
+          <rect x="14" y="18" width="22" height="28" rx="6" fill="url(#logoGrad)"/>
+          <rect x="28" y="18" width="22" height="28" rx="6" fill="#eef0f6" fill-opacity="0.88"/>
+          <rect x="28" y="18" width="22" height="28" rx="6" fill="#c7d2fe" fill-opacity="0.55" clip-path="url(#logoClip)"/>
+        </svg>
+        <span class="brand-name">Twino</span>
+      </a>
+
+      <div class="room-bar">
+        <button class="code-btn" id="roomCodeBtn" type="button" title="Скопировать код комнаты">
+          <span id="roomCode">------</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+
+        <div class="presence-pill" id="presencePill" title="Участники комнаты">
+          <div class="avatars">
+            <span class="avatar me" id="myAvatar">Я</span>
+            <span class="avatar empty" id="peerAvatar">–</span>
+          </div>
+          <span class="presence-count" id="presenceCount">1/2</span>
         </div>
-        <div class="card" style="margin-top:18px"><div class="section"><div class="section-head"><h2>🔗 Ссылка на другой сайт</h2><span class="small">откроется отдельно</span></div><div class="external"><input class="field" id="externalUrl" placeholder="Вставь ссылку на страницу с видео"><button class="ghost" id="openExternal">Открыть ↗</button></div><div class="notice">Ссылка откроется в браузере. Общий таймер и чат останутся здесь; само видео зависит от сайта и не будет автоматически управляться комнатой.</div></div></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn icon-only theater-btn" id="theaterBtn" type="button" title="Режим кинотеатра (T)" aria-label="Режим кинотеатра">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/></svg>
+        </button>
+        <button class="btn primary invite-btn" id="inviteBtn" type="button" aria-label="Пригласить">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          <span class="invite-label">Пригласить</span>
+        </button>
+        <button class="btn icon-only" id="settingsBtn" type="button" title="Настройки" aria-label="Настройки">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="player-col">
+        <div class="stage-outer">
+          <div class="stage-wrap" id="stageWrap">
+            <div class="stage-empty" id="stageEmpty">
+              <h2>Выберите источник</h2>
+              <p>YouTube, прямой поток, локальный файл или трансляция экрана</p>
+              <div class="quick-tiles">
+                <button class="tile" type="button" data-pick="link">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  <span>Ссылка</span>
+                </button>
+                <button class="tile" type="button" data-pick="file">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                  <span>Файл</span>
+                </button>
+                <button class="tile" type="button" data-pick="screen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                  <span>Экран</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="stage-slot" id="ytSlot">
+              <div id="ytMount"></div>
+            </div>
+
+            <div class="stage-slot" id="videoSlot">
+              <video id="htmlVideo" controls playsinline preload="metadata"></video>
+            </div>
+
+            <div class="stage-slot" id="screenSlot">
+              <video id="screenVideo" autoplay playsinline controls></video>
+            </div>
+
+            <div class="stage-card" id="stageCard">
+              <div class="sc-icon" id="scIcon"></div>
+              <h3 id="scTitle"></h3>
+              <p id="scDesc"></p>
+              <div class="sc-actions" id="scActions"></div>
+            </div>
+
+            <div class="live-badge" id="liveBadge">
+              <span class="live-dot"></span>
+              <span>ЭФИР</span>
+            </div>
+
+            <button class="btn primary floating-action" id="unlockBtn" type="button">Нажмите для запуска</button>
+
+            <div class="reactions-layer" id="reactionsLayer" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="deck">
+          <div class="deck-top">
+            <div class="tabs" role="tablist">
+              <button class="tab active" type="button" role="tab" data-tab="link" aria-selected="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <span>Ссылка</span>
+              </button>
+              <button class="tab" type="button" role="tab" data-tab="file" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span>Файл</span>
+              </button>
+              <button class="tab" type="button" role="tab" data-tab="screen" aria-selected="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                <span>Экран</span>
+              </button>
+            </div>
+
+            <div class="deck-meta">
+              <div class="sync-status" id="syncStatus">
+                <span class="dot" id="syncDot"></span>
+                <span id="syncText">Без источника</span>
+              </div>
+              <div class="playback-tools" id="playbackTools">
+                <button class="btn icon-only" id="playPauseBtn" type="button" title="Пуск / пауза" aria-label="Пуск или пауза">
+                  <svg id="ppIcon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </button>
+                <button class="btn" id="syncNowBtn" type="button" title="Выровнять время у второго участника" style="height:30px;padding:0 10px;font-size:12px;">Синхр.</button>
+                <button class="btn icon-only" id="clearMediaBtn" type="button" title="Убрать источник" aria-label="Убрать источник" style="width:30px;height:30px;">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <form class="deck-row visible" id="linkRow" novalidate>
+            <input class="input" id="mediaUrlInput" type="text" inputmode="url" placeholder="YouTube, .m3u8, .mp4 или ссылка на страницу" autocomplete="off" spellcheck="false">
+            <button class="btn primary" type="submit">Открыть</button>
+          </form>
+
+          <div class="deck-row" id="fileRow">
+            <input type="file" id="fileInput" accept="video/*" hidden>
+            <button class="btn primary" id="pickFileBtn" type="button">Выбрать видеофайл</button>
+            <span class="file-info" id="fileInfo">Файл не загружается в сеть — воспроизведение идёт локально у каждого.</span>
+          </div>
+
+          <div class="deck-row" id="screenRow">
+            <button class="btn primary" id="shareScreenBtn" type="button">Показать вкладку</button>
+            <button class="btn danger" id="stopScreenBtn" type="button" style="display:none;">Остановить</button>
+            <span class="mini-note" id="screenHint">В окне выбора вкладки отметьте передачу звука.</span>
+          </div>
+        </div>
       </section>
-      <aside class="right">
-        <div class="card"><div class="section"><div class="section-head"><h2>В комнате</h2><span class="badge" id="connectionBadge">● только вы</span></div><div class="people"><div class="avatar you">Я</div><div class="person"><span id="myName">Ты</span><small>сейчас здесь</small></div><div class="avatar" id="friendAvatar">?</div><div class="person"><span id="friendName">Подруга</span><small id="friendStatus">ждёт приглашение</small></div></div></div></div>
-        <div class="card" style="margin-top:18px"><div class="section"><div class="section-head"><h2>💬 Ваш чат</h2><span class="state" id="connectionState">локальный режим</span></div><div class="chat"><div class="messages" id="messages"><div class="msg"><b>рядом</b>Отправь подруге код комнаты — и можно начинать вечер ✨</div></div><form class="chat-input" id="chatForm"><input class="field" id="chatText" placeholder="Написать сообщение…" maxlength="500"><button class="primary" aria-label="Отправить">➤</button></form></div><div class="quick"><button data-text="🍿 Уже готова!">🍿</button><button data-text="Подожди минутку 😊">⏳</button><button data-text="😂">😂</button><button data-text="❤️">❤️</button></div></div></div>
-        <div class="card" style="margin-top:18px"><div class="section"><div class="section-head"><h2>Что нужно для связи?</h2></div><div class="notice" style="margin:0">YouTube работает прямо в комнате. Для чата и управления между двумя телефонами подключи бесплатный Supabase по инструкции в файле <b>README.md</b>. До этого всё работает в демонстрационном локальном режиме.</div></div></div>
+
+      <aside class="chat-panel">
+        <div class="chat-head">
+          <h2>Чат</h2>
+          <button class="conn-btn" id="connBtn" type="button" title="Настройки подключения">
+            <span class="dot" id="connDot"></span>
+            <span id="connLabel">Локально</span>
+          </button>
+        </div>
+
+        <div class="messages" id="messages">
+          <div class="chat-empty" id="chatEmpty">Сообщений пока нет</div>
+        </div>
+
+        <div class="chat-foot">
+          <div class="react-row" aria-label="Реакции">
+            <button class="react-btn" type="button" data-react="❤️" aria-label="Сердце">❤️</button>
+            <button class="react-btn" type="button" data-react="😂" aria-label="Смех">😂</button>
+            <button class="react-btn" type="button" data-react="😮" aria-label="Удивление">😮</button>
+            <button class="react-btn" type="button" data-react="👍" aria-label="Класс">👍</button>
+            <button class="react-btn" type="button" data-react="🔥" aria-label="Огонь">🔥</button>
+          </div>
+          <form class="chat-form" id="chatForm">
+            <input class="input" id="chatInput" type="text" placeholder="Сообщение…" maxlength="1000" autocomplete="off">
+            <button class="btn primary icon-only" type="submit" aria-label="Отправить" style="width:36px;height:36px;flex-shrink:0;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
       </aside>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="overlay" id="settingsOverlay" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="settingsTitle">Настройки</h2>
+        <button class="btn icon-only" id="closeSettingsBtn" type="button" aria-label="Закрыть" style="width:30px;height:30px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="settingsForm" novalidate>
+        <div class="field">
+          <label for="displayName">Имя</label>
+          <input class="input" id="displayName" type="text" maxlength="24" autocomplete="off">
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field">
+          <label for="supabaseUrl">Supabase URL</label>
+          <input class="input" id="supabaseUrl" type="url" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="field">
+          <label for="supabaseKey">Supabase anon / publishable key</label>
+          <div class="pass-wrap">
+            <input class="input" id="supabaseKey" type="password" autocomplete="off" spellcheck="false">
+            <button class="pass-toggle" id="toggleKeyBtn" type="button" aria-label="Показать или скрыть ключ">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-err" id="settingsErr"></div>
+
+        <details class="hint-details">
+          <summary>Где взять ключи</summary>
+          <p>Project Settings → API в бесплатном проекте Supabase. Нужны только URL и публичный anon / publishable key. Секретный service_role ключ вводить нельзя. Значения сохраняются только в этом браузере.</p>
+        </details>
+
+        <div class="divider"></div>
+
+        <div class="toggle-row">
+          <span>Подсветка вокруг плеера</span>
+          <label class="switch">
+            <input type="checkbox" id="glowToggle" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <span>Звук сообщений</span>
+          <label class="switch">
+            <input type="checkbox" id="soundToggle">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="modal-foot">
+          <button class="link-btn" id="resetCfgBtn" type="button">Сбросить</button>
+          <div class="modal-foot-right">
+            <button class="btn" id="cancelSettingsBtn" type="button">Отмена</button>
+            <button class="btn primary" type="submit">Сохранить</button>
+          </div>
+        </div>
+      </form>
     </div>
-    <div class="footer">Сделано для ваших совместных вечеров · Видео остаётся на YouTube или исходном сайте</div>
-  </main>
-  <div class="toast" id="toast"></div>
-  <div class="modal-back" id="settingsModal"><div class="modal"><h2>Настроить связь</h2><p>Вставь URL и anon key своего бесплатного проекта Supabase. Они сохранятся только в этом браузере. Пошаговая инструкция — в README.md.</p><label for="supabaseUrl">Project URL</label><input class="field" id="supabaseUrl" placeholder="https://xxxx.supabase.co"><label for="supabaseKey">Publishable / anon key</label><input class="field" id="supabaseKey" placeholder="eyJ…" autocomplete="off"><label for="displayName">Как тебя называть</label><input class="field" id="displayName" placeholder="Например, Аня" maxlength="24"><div class="modal-foot"><button class="ghost" id="closeSettings">Закрыть</button><button class="primary" id="saveSettings">Сохранить и подключить</button></div></div></div>
+  </div>
+
+  <!-- Welcome name prompt on shared room link -->
+  <div class="overlay" id="welcomeOverlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal" style="width:min(360px,100%);">
+      <div class="modal-head">
+        <h2 id="welcomeTitle">Вход в комнату</h2>
+      </div>
+      <p id="welcomeSub">Код комнаты</p>
+      <form id="welcomeForm">
+        <div class="field">
+          <label for="welcomeName">Имя</label>
+          <input class="input" id="welcomeName" type="text" maxlength="24" autocomplete="off">
+        </div>
+        <div class="modal-foot" style="justify-content:flex-end;">
+          <button class="btn primary" type="submit" style="width:100%;">Войти</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Room Full (3rd+ participant) -->
+  <div class="overlay" id="fullOverlay" role="dialog" aria-modal="true">
+    <div class="modal" style="width:min(380px,100%);text-align:center;">
+      <h2 style="margin:0 0 8px;font-size:17px;">Комната заполнена</h2>
+      <p style="margin-bottom:18px;">В этой комнате уже два участника.</p>
+      <button class="btn primary" id="newRoomBtn" type="button" style="width:100%;">Создать новую комнату</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <script src="https://www.youtube.com/iframe_api"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="./config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
   <script>
-  (()=>{
-    const $=s=>document.querySelector(s), params=new URLSearchParams(location.search);
-    const rand=()=>Math.random().toString(36).slice(2,8).toUpperCase();
-    let room=params.get('room')||rand(); if(!params.get('room')){params.set('room',room);history.replaceState(null,'','?'+params)}
-    $('#roomCode').textContent=room; let savedCfg=JSON.parse(localStorage.getItem('nearby-config')||'{}'); let cfg={...window.NEARBY_CONFIG,...savedCfg}; let channel=null, player=null, playerReady=false, lastRemote=0, syncing=false, name=cfg.name||'Ты', external='';
-    $('#myName').textContent=name; $('#displayName').value=name; $('#supabaseUrl').value=cfg.url||''; $('#supabaseKey').value=cfg.key||'';
-    function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2400)}
-    function isUrl(s){try{const u=new URL(s);return u.protocol==='https:'||u.protocol==='http:'}catch{return false}}
-    function ytId(s){try{const u=new URL(s);if(u.hostname.includes('youtu.be'))return u.pathname.slice(1);if(u.hostname.includes('youtube.com'))return u.searchParams.get('v')||u.pathname.match(/\/embed\/([^/?]+)/)?.[1]||u.pathname.match(/\/shorts\/([^/?]+)/)?.[1];}catch{}return null}
-    window.onYouTubeIframeAPIReady=()=>{};
-    function makePlayer(id){$('#videoWrap').innerHTML='<div id="ytPlayer"></div>';player=new YT.Player('ytPlayer',{videoId:id,width:'100%',height:'100%',playerVars:{playsinline:1,origin:location.origin,rel:0},events:{onReady:()=>{playerReady=true;$('#syncHint').textContent='YouTube готов · нажмите «Смотреть вместе»'},onStateChange:e=>{if(syncing)return;if(e.data===1)send({type:'play',time:player.getCurrentTime()});if(e.data===2)send({type:'pause',time:player.getCurrentTime()})}}});}
-    function send(payload){if(channel)channel.send({type:'broadcast',event:'room',payload:{...payload,from:clientId,at:Date.now()}})}
-    const clientId=localStorage.getItem('nearby-client')||rand();localStorage.setItem('nearby-client',clientId);
-    async function remote(payload){if(!payload||payload.from===clientId)return;if(payload.type==='chat'){addMsg(payload.name||'Подруга',payload.text,false);return}if(payload.type==='video'){external=payload.url;$('#videoUrl').value=payload.url;const id=ytId(payload.url);if(id&&window.YT?.Player)makePlayer(id);else{$('#videoWrap').innerHTML='<div class="placeholder"><div class="playmark">↗</div><strong>Подруга добавила ссылку</strong><span class="small">Откройте её в браузере ниже</span></div>';$('#externalUrl').value=payload.url;external=payload.url}return}if(!playerReady)return;syncing=true;const t=Math.max(0,payload.time||0);if(payload.type==='play'){player.seekTo(t,true);player.playVideo()}else if(payload.type==='pause'){player.seekTo(t,true);player.pauseVideo()}setTimeout(()=>syncing=false,700);lastRemote=Date.now()}
-    async function connect(){if(!cfg.url||!cfg.key||!window.supabase)return;try{const sb=window.supabase.createClient(cfg.url,cfg.key);channel=sb.channel('room-'+room);channel.on('broadcast',{event:'room'},({payload})=>remote(payload));channel.subscribe(status=>{if(status==='SUBSCRIBED'){$('#connectionState').textContent='на связи';$('#connectionState').classList.add('connected');$('#connectionBadge').textContent='● комната активна';$('#friendStatus').textContent='в комнате';$('#friendAvatar').textContent='♡';toast('Связь с комнатой установлена')}})}catch(e){$('#connectionState').textContent='не удалось подключиться';console.error(e)}}
-    function addMsg(who,text,self){const el=document.createElement('div');el.className='msg'+(self?' self':'');const b=document.createElement('b');b.textContent=who;const span=document.createElement('span');span.textContent=text;el.append(b,span);$('#messages').append(el);$('#messages').scrollTop=$('#messages').scrollHeight}
-    $('#loadBtn').onclick=()=>{const url=$('#videoUrl').value.trim();if(!isUrl(url)){toast('Вставь корректную ссылку');return}const id=ytId(url);if(id){if(!window.YT?.Player){toast('YouTube ещё загружается, попробуй через секунду');return}makePlayer(id);$('#syncHint').textContent='Видео добавлено · сообщаем подруге';send({type:'video',url});}else{external=url;$('#externalUrl').value=url;$('#videoWrap').innerHTML='<div class="placeholder"><div class="playmark">↗</div><strong>Ссылка добавлена</strong><span class="small">Откройте её отдельно в браузере</span></div>';send({type:'video',url});toast('Ссылка добавлена. Плеер откроется отдельно.')}};
-    $('#playBtn').onclick=()=>{if(!playerReady){toast('Сначала добавь YouTube ссылку');return}const t=player.getCurrentTime();player.playVideo();send({type:'play',time:t})};$('#pauseBtn').onclick=()=>{if(!playerReady){toast('Сначала добавь YouTube ссылку');return}const t=player.getCurrentTime();player.pauseVideo();send({type:'pause',time:t})};
-    $('#openExternal').onclick=()=>{const u=$('#externalUrl').value.trim();if(!isUrl(u)){toast('Вставь корректную ссылку');return}window.open(u,'_blank','noopener,noreferrer')};
-    $('#shareBtn').onclick=async()=>{const url=location.href;try{if(navigator.share)await navigator.share({title:'Наша комната в «рядом»',text:'Заходи смотреть вместе 💗',url});else{await navigator.clipboard.writeText(url);toast('Ссылка на комнату скопирована')}}catch{}};
-    $('#chatForm').onsubmit=e=>{e.preventDefault();const t=$('#chatText').value.trim();if(!t)return;addMsg(name,t,true);send({type:'chat',name,text:t});$('#chatText').value=''};document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{const t=b.dataset.text;addMsg(name,t,true);send({type:'chat',name,text:t})});
-    $('#settingsBtn').onclick=()=>$('#settingsModal').classList.add('open');$('#closeSettings').onclick=()=>$('#settingsModal').classList.remove('open');$('#settingsModal').onclick=e=>{if(e.target===$('#settingsModal'))$('#settingsModal').classList.remove('open')};$('#saveSettings').onclick=()=>{cfg={url:$('#supabaseUrl').value.trim(),key:$('#supabaseKey').value.trim(),name:$('#displayName').value.trim()||'Ты'};localStorage.setItem('nearby-config',JSON.stringify(cfg));name=cfg.name;$('#myName').textContent=name;$('#settingsModal').classList.remove('open');if(channel){channel.unsubscribe();channel=null}connect();toast(cfg.url?'Настройки сохранены':'Имя сохранено')};
-    if(params.get('video')){$('#videoUrl').value=params.get('video')} connect();
-    if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-  })();
+    (() => {
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => document.querySelectorAll(s);
+
+      const ROOM_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const MAX_USERS = 2;
+      const DRIFT_THRESHOLD = 2.5;
+      const RTC_CONFIG = {
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' }
+        ]
+      };
+
+      const ICONS = {
+        link: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
+        err: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+        play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+        pause: '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>'
+      };
+
+      function genCode(len = 6) {
+        let out = '';
+        const arr = new Uint8Array(len);
+        if (window.crypto && crypto.getRandomValues) {
+          crypto.getRandomValues(arr);
+          for (let i = 0; i < len; i++) out += ROOM_ALPHABET[arr[i] % ROOM_ALPHABET.length];
+        } else {
+          for (let i = 0; i < len; i++) out += ROOM_ALPHABET[Math.floor(Math.random() * ROOM_ALPHABET.length)];
+        }
+        return out;
+      }
+
+      // Migrate legacy localStorage keys if present
+      function readConfig() {
+        try {
+          const raw = localStorage.getItem('twino-config') || localStorage.getItem('nearby-config');
+          if (!raw) {
+            const defaults = window.NEARBY_CONFIG || {};
+            return { name: '', url: typeof defaults.url === 'string' ? defaults.url : '', key: typeof defaults.key === 'string' ? defaults.key : '', glow: true, sound: false };
+          }
+          const parsed = JSON.parse(raw);
+          return {
+            name: typeof parsed.name === 'string' && parsed.name !== 'Ты' ? parsed.name : '',
+            url: typeof parsed.url === 'string' ? parsed.url : '',
+            key: typeof parsed.key === 'string' ? parsed.key : '',
+            glow: parsed.glow !== false,
+            sound: Boolean(parsed.sound)
+          };
+        } catch {
+          return { name: '', url: '', key: '', glow: true, sound: false };
+        }
+      }
+
+      function saveConfig(next) {
+        cfg = next;
+        try { localStorage.setItem('twino-config', JSON.stringify(cfg)); } catch {}
+      }
+
+      const params = new URLSearchParams(location.search);
+      const invitedRoom = Boolean(params.get('room'));
+      let room = (params.get('room') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 16);
+      if (!room) {
+        room = genCode(6);
+        params.set('room', room);
+        history.replaceState(null, '', '?' + params.toString());
+      }
+
+      let clientId = localStorage.getItem('twino-client') || localStorage.getItem('nearby-client');
+      if (!clientId) {
+        clientId = 'u_' + genCode(10).toLowerCase();
+        try { localStorage.setItem('twino-client', clientId); } catch {}
+      }
+
+      let cfg = readConfig();
+      let joinedAt = Date.now();
+      let sb = null;
+      let channel = null;
+      let roomFull = false;
+      let currentPeer = null; // { key, name }
+      let lastPeerKey = null;
+      let lastPeerName = '';
+      let isSubscribed = false;
+
+      // Media state
+      let source = { type: 'none', url: '', externalUrl: '', ytId: '', name: '' };
+      let ytPlayer = null;
+      let ytReady = false;
+      let ytApiReady = false;
+      let pendingYt = null; // { id, start, remoteTime, autoPlay }
+      let hls = null;
+      let localObjectUrl = null;
+      let localFileMeta = null;
+      let peerFileMeta = null;
+      let remoteGuardUntil = 0;
+      let tickTimer = null;
+      let seekDebounce = null;
+      let pendingUnlockFn = null;
+      let lastPlayingState = false;
+
+      // WebRTC Screen Share
+      let pc = null;
+      let localScreenStream = null;
+      let isBroadcaster = false;
+      let iceQueue = [];
+
+      // Chat state
+      let lastSenderId = null;
+      let lastMsgTs = 0;
+      let unreadCount = 0;
+
+      // Toast helper
+      let toastTimer = null;
+      function toast(text) {
+        const el = $('#toast');
+        el.textContent = text;
+        el.classList.add('on');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('on'), 2300);
+      }
+
+      function myLocalName() { return cfg.name.trim() || 'Вы'; }
+      function myRemoteName() { return cfg.name.trim() || 'Участник'; }
+      function avatarChar(label, fallback = 'Я') {
+        const s = (label || '').trim();
+        return s ? s[0].toUpperCase() : fallback;
+      }
+
+      function formatTime(sec) {
+        if (!Number.isFinite(sec) || sec < 0) return '00:00';
+        const s = Math.floor(sec);
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        const mm = String(m).padStart(2, '0');
+        const rr = String(r).padStart(2, '0');
+        return h > 0 ? `${h}:${mm}:${rr}` : `${mm}:${rr}`;
+      }
+
+      function clockTime() {
+        const d = new Date();
+        return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+      }
+
+      function isHttpUrl(str) {
+        try {
+          const u = new URL(str);
+          return u.protocol === 'https:' || u.protocol === 'http:';
+        } catch {
+          return false;
+        }
+      }
+
+      function parseYouTube(str) {
+        try {
+          const u = new URL(str);
+          const host = u.hostname.replace(/^www\./, '').toLowerCase();
+          let id = null;
+          if (host === 'youtu.be') {
+            id = u.pathname.slice(1).split('/')[0];
+          } else if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'music.youtube.com') {
+            id = u.searchParams.get('v')
+              || (u.pathname.match(/^\/(?:embed|shorts|live)\/([^/?#]+)/) || [])[1]
+              || null;
+          }
+          if (!id || !/^[A-Za-z0-9_-]{6,20}$/.test(id)) return null;
+          const tRaw = u.searchParams.get('t') || u.searchParams.get('start') || '';
+          let start = 0;
+          if (/^\d+$/.test(tRaw)) start = parseInt(tRaw, 10);
+          else if (tRaw) {
+            const m = tRaw.match(/(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/i);
+            if (m) start = (parseInt(m[1] || 0, 10) * 3600) + (parseInt(m[2] || 0, 10) * 60) + parseInt(m[3] || 0, 10);
+          }
+          return { id, start };
+        } catch {
+          return null;
+        }
+      }
+
+      function detectStreamKind(str) {
+        try {
+          const u = new URL(str);
+          const full = (u.pathname + u.search).toLowerCase();
+          if (/\.m3u8(\b|$|:|\?)/i.test(full) || /:hls:manifest/i.test(full) || /manifest\.m3u8/i.test(full)) {
+            return 'hls';
+          }
+          if (/\.(mp4|webm|mov|m4v|ogv)(\b|$|\?)/i.test(u.pathname.toLowerCase())) {
+            return 'video';
+          }
+          return null;
+        } catch {
+          return null;
+        }
+      }
+
+      function setGuard(ms = 850) {
+        remoteGuardUntil = Math.max(remoteGuardUntil, Date.now() + ms);
+      }
+
+      function isGuarded() {
+        return Date.now() < remoteGuardUntil;
+      }
+
+      // Check JWT role without allowing service_role
+      function isServiceRoleKey(key) {
+        if (/^sb_secret_/i.test(key)) return true;
+        const parts = key.split('.');
+        if (parts.length !== 3) return false;
+        try {
+          const b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+          const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+          const data = JSON.parse(atob(padded));
+          return data && data.role === 'service_role';
+        } catch {
+          return false;
+        }
+      }
+
+      // Sound chime (subtle Web Audio)
+      function playChime() {
+        if (!cfg.sound) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.055, ctx.currentTime + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.24);
+          setTimeout(() => ctx.close().catch(() => {}), 350);
+        } catch {}
+      }
+
+      // UI Update helpers
+      function updateHeaderUI() {
+        $('#roomCode').textContent = room;
+        $('#myAvatar').textContent = avatarChar(cfg.name, 'Я');
+        $('#myAvatar').title = myLocalName();
+
+        const peerAv = $('#peerAvatar');
+        const pill = $('#presencePill');
+        if (currentPeer) {
+          peerAv.textContent = avatarChar(currentPeer.name, 'У');
+          peerAv.className = 'avatar online';
+          peerAv.title = currentPeer.name || 'Участник';
+          $('#presenceCount').textContent = '2/2';
+          pill.classList.add('full');
+        } else {
+          peerAv.textContent = '–';
+          peerAv.className = 'avatar empty';
+          peerAv.title = 'Ожидание второго участника';
+          $('#presenceCount').textContent = '1/2';
+          pill.classList.remove('full');
+        }
+      }
+
+      function setConnUI(mode, text) {
+        const dot = $('#connDot');
+        dot.className = 'dot' + (mode ? ' ' + mode : '');
+        $('#connLabel').textContent = text;
+      }
+
+      function setSyncUI(dotClass, text) {
+        $('#syncDot').className = 'dot' + (dotClass ? ' ' + dotClass : '');
+        $('#syncText').textContent = text;
+      }
+
+      function updatePlayPauseBtn(playing) {
+        lastPlayingState = Boolean(playing);
+        $('#ppIcon').innerHTML = playing ? ICONS.pause : ICONS.play;
+      }
+
+      function setPlaybackToolsVisible(visible) {
+        $('#playbackTools').classList.toggle('visible', visible);
+      }
+
+      function switchTab(tab) {
+        $$('.tab').forEach((btn) => {
+          const active = btn.dataset.tab === tab;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        $('#linkRow').classList.toggle('visible', tab === 'link');
+        $('#fileRow').classList.toggle('visible', tab === 'file');
+        $('#screenRow').classList.toggle('visible', tab === 'screen');
+        if (tab === 'link') setTimeout(() => $('#mediaUrlInput').focus(), 20);
+      }
+
+      function hideAllStageViews() {
+        $('#stageEmpty').classList.add('hidden');
+        $('#ytSlot').classList.remove('visible');
+        $('#videoSlot').classList.remove('visible');
+        $('#screenSlot').classList.remove('visible');
+        $('#stageCard').classList.remove('visible');
+        $('#liveBadge').classList.remove('visible');
+        $('#unlockBtn').classList.remove('visible');
+        pendingUnlockFn = null;
+      }
+
+      function showStageEmpty() {
+        hideAllStageViews();
+        $('#stageEmpty').classList.remove('hidden');
+        setPlaybackToolsVisible(false);
+        setSyncUI('', 'Без источника');
+      }
+
+      function showStageCard({ err = false, title = '', desc = '', actions = [] }) {
+        hideAllStageViews();
+        $('#scIcon').className = 'sc-icon' + (err ? ' err' : '');
+        $('#scIcon').innerHTML = err ? ICONS.err : ICONS.link;
+        $('#scTitle').textContent = title;
+        $('#scDesc').textContent = desc;
+        const box = $('#scActions');
+        box.innerHTML = '';
+        actions.forEach((a) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn' + (a.primary ? ' primary' : '');
+          b.textContent = a.label;
+          b.onclick = a.onClick;
+          box.appendChild(b);
+        });
+        $('#stageCard').classList.add('visible');
+      }
+
+      function showUnlock(fn) {
+        pendingUnlockFn = fn;
+        $('#unlockBtn').classList.add('visible');
+      }
+
+      // Broadcast helper
+      function broadcast(payload) {
+        if (!channel || !isSubscribed || roomFull) return;
+        channel.send({
+          type: 'broadcast',
+          event: 'twino',
+          payload: { ...payload, from: clientId, at: Date.now() }
+        });
+      }
+
+      // Cleanup active players (except when explicitly keeping screen)
+      function destroyHls() {
+        if (hls) {
+          try { hls.destroy(); } catch {}
+          hls = null;
+        }
+      }
+
+      function destroyHtmlVideo() {
+        destroyHls();
+        const v = $('#htmlVideo');
+        v.pause();
+        v.removeAttribute('src');
+        v.load();
+        if (localObjectUrl) {
+          URL.revokeObjectURL(localObjectUrl);
+          localObjectUrl = null;
+        }
+      }
+
+      function destroyYouTube() {
+        ytReady = false;
+        pendingYt = null;
+        if (ytPlayer) {
+          try { ytPlayer.destroy(); } catch {}
+          ytPlayer = null;
+        }
+        const mount = $('#ytSlot');
+        mount.innerHTML = '<div id="ytMount"></div>';
+      }
+
+      function stopHeartbeat() {
+        if (tickTimer) {
+          clearInterval(tickTimer);
+          tickTimer = null;
+        }
+      }
+
+      function startHeartbeat() {
+        stopHeartbeat();
+        tickTimer = setInterval(() => {
+          if (!isSubscribed || !currentPeer) return;
+          if (source.type === 'youtube' && ytReady && ytPlayer) {
+            try {
+              if (ytPlayer.getPlayerState() === 1) {
+                broadcast({ type: 'tick', kind: 'youtube', time: ytPlayer.getCurrentTime() });
+              }
+            } catch {}
+          } else if (source.type === 'stream' || source.type === 'file') {
+            const v = $('#htmlVideo');
+            if (!v.paused && !v.ended && v.readyState >= 2) {
+              broadcast({ type: 'tick', kind: source.type, time: v.currentTime });
+            }
+          }
+        }, 4000);
+      }
+
+      function resetAllMedia(notify = false) {
+        stopHeartbeat();
+        destroyYouTube();
+        destroyHtmlVideo();
+        stopScreen(false);
+        localFileMeta = null;
+        peerFileMeta = null;
+        source = { type: 'none', url: '', externalUrl: '', ytId: '', name: '' };
+        $('#fileInfo').textContent = 'Файл не загружается в сеть — воспроизведение идёт локально у каждого.';
+        showStageEmpty();
+        if (notify) {
+          broadcast({ type: 'clear_media' });
+          addSys('Источник убран');
+        }
+      }
+
+      // YouTube loading
+      window.onYouTubeIframeAPIReady = () => {
+        ytApiReady = true;
+        if (pendingYt) {
+          const p = pendingYt;
+          pendingYt = null;
+          initYouTubePlayer(p.id, p.start, p.remoteTime, p.autoPlay);
+        }
+      };
+
+      function loadYouTube(url, id, start = 0, fromRemote = false, remoteState = null) {
+        stopScreen(false);
+        destroyHtmlVideo();
+        destroyYouTube();
+        source = { type: 'youtube', url, externalUrl: '', ytId: id, name: 'YouTube' };
+        $('#mediaUrlInput').value = url;
+        hideAllStageViews();
+        $('#ytSlot').classList.add('visible');
+        setPlaybackToolsVisible(true);
+        setSyncUI('warn', 'Загрузка YouTube…');
+        updatePlayPauseBtn(false);
+
+        const initState = {
+          id,
+          start,
+          remoteTime: remoteState ? remoteState.time : null,
+          autoPlay: Boolean(remoteState && remoteState.playing)
+        };
+
+        if (window.YT && window.YT.Player) {
+          ytApiReady = true;
+          initYouTubePlayer(initState.id, initState.start, initState.remoteTime, initState.autoPlay);
+        } else {
+          pendingYt = initState;
+        }
+
+        startHeartbeat();
+        if (!fromRemote) {
+          broadcast({ type: 'media_load', kind: 'youtube', url, ytId: id, start });
+          addSys('Добавлен YouTube');
+        } else {
+          addSys('Загружен YouTube');
+        }
+      }
+
+      function initYouTubePlayer(id, start = 0, remoteTime = null, autoPlay = false) {
+        const mount = $('#ytSlot');
+        mount.innerHTML = '<div id="ytMount"></div>';
+        const playerVars = {
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          start: Math.max(0, Math.floor(remoteTime !== null ? remoteTime : start))
+        };
+        if (location.protocol.startsWith('http')) {
+          playerVars.origin = location.origin;
+        }
+        ytReady = false;
+        ytPlayer = new YT.Player('ytMount', {
+          videoId: id,
+          width: '100%',
+          height: '100%',
+          playerVars,
+          events: {
+            onReady: () => {
+              ytReady = true;
+              setSyncUI(currentPeer ? 'ok' : '', currentPeer ? 'Синхронно' : 'Готово');
+              if (remoteTime !== null && Number.isFinite(remoteTime)) {
+                setGuard(900);
+                ytPlayer.seekTo(Math.max(0, remoteTime), true);
+                if (autoPlay) ytPlayer.playVideo();
+              }
+            },
+            onStateChange: (e) => {
+              if (e.data === 1) {
+                updatePlayPauseBtn(true);
+                if (isGuarded()) return;
+                const t = ytPlayer.getCurrentTime();
+                setSyncUI('ok', 'Воспроизведение · ' + formatTime(t));
+                broadcast({ type: 'media_state', kind: 'youtube', state: 'play', time: t });
+              } else if (e.data === 2) {
+                updatePlayPauseBtn(false);
+                if (isGuarded()) return;
+                const t = ytPlayer.getCurrentTime();
+                setSyncUI('', 'Пауза · ' + formatTime(t));
+                broadcast({ type: 'media_state', kind: 'youtube', state: 'pause', time: t });
+                addSys('Пауза · ' + formatTime(t));
+              }
+            },
+            onError: () => {
+              setSyncUI('err', 'Ошибка YouTube');
+              showStageCard({
+                err: true,
+                title: 'Видео недоступно',
+                desc: 'Автор запретил показ этого ролика на сторонних сайтах или ссылка недействительна.',
+                actions: [
+                  { label: 'Открыть на YouTube', primary: true, onClick: () => window.open(source.url, '_blank', 'noopener,noreferrer') }
+                ]
+              });
+            }
+          }
+        });
+      }
+
+      // Direct stream (HLS or MP4/WebM)
+      function loadDirectStream(url, forcedKind = null, fromRemote = false, remoteState = null) {
+        stopScreen(false);
+        destroyYouTube();
+        destroyHtmlVideo();
+        const kind = forcedKind || detectStreamKind(url) || 'hls';
+        source = { type: 'stream', url, externalUrl: url, ytId: '', name: kind === 'hls' ? 'HLS' : 'Видео' };
+        $('#mediaUrlInput').value = url;
+        hideAllStageViews();
+        $('#videoSlot').classList.add('visible');
+        setPlaybackToolsVisible(true);
+        setSyncUI('warn', 'Загрузка потока…');
+        updatePlayPauseBtn(false);
+
+        const video = $('#htmlVideo');
+        let retriedNet = false;
+        let retriedMedia = false;
+
+        const failStream = () => {
+          setSyncUI('err', 'Не удалось открыть поток');
+          showStageCard({
+            err: true,
+            title: 'Не удалось открыть поток',
+            desc: 'Ссылка могла устареть или сервер запрещает воспроизведение с этого адреса.',
+            actions: [
+              { label: 'Повторить', primary: true, onClick: () => loadDirectStream(url, kind, true) },
+              { label: 'Открыть отдельно', onClick: () => window.open(url, '_blank', 'noopener,noreferrer') }
+            ]
+          });
+        };
+
+        const applyRemoteOnReady = () => {
+          if (!remoteState) return;
+          setGuard(900);
+          if (Number.isFinite(remoteState.time)) video.currentTime = Math.max(0, remoteState.time);
+          if (remoteState.playing) {
+            video.play().catch(() => showUnlock(() => {
+              video.play().catch(() => {});
+              $('#unlockBtn').classList.remove('visible');
+            }));
+          }
+        };
+
+        if (kind === 'hls' && window.Hls && window.Hls.isSupported()) {
+          hls = new Hls({ enableWorker: true, maxBufferLength: 30 });
+          hls.loadSource(url);
+          hls.attachMedia(video);
+          hls.on(Hls.Events.MANIFEST_PARSED, () => {
+            setSyncUI(currentPeer ? 'ok' : '', currentPeer ? 'Синхронно' : 'Готово');
+            applyRemoteOnReady();
+          });
+          hls.on(Hls.Events.ERROR, (_, data) => {
+            if (!data.fatal) return;
+            if (data.type === Hls.ErrorTypes.NETWORK_ERROR && !retriedNet) {
+              retriedNet = true;
+              hls.startLoad();
+              return;
+            }
+            if (data.type === Hls.ErrorTypes.MEDIA_ERROR && !retriedMedia) {
+              retriedMedia = true;
+              hls.recoverMediaError();
+              return;
+            }
+            failStream();
+          });
+        } else if (kind === 'hls' && video.canPlayType('application/vnd.apple.mpegurl')) {
+          video.src = url;
+          video.addEventListener('loadedmetadata', () => {
+            setSyncUI(currentPeer ? 'ok' : '', currentPeer ? 'Синхронно' : 'Готово');
+            applyRemoteOnReady();
+          }, { once: true });
+          video.onerror = () => failStream();
+        } else {
+          video.src = url;
+          video.addEventListener('loadedmetadata', () => {
+            setSyncUI(currentPeer ? 'ok' : '', currentPeer ? 'Синхронно' : 'Готово');
+            applyRemoteOnReady();
+          }, { once: true });
+          video.onerror = () => failStream();
+        }
+
+        startHeartbeat();
+        if (!fromRemote) {
+          broadcast({ type: 'media_load', kind: 'stream', url, streamKind: kind });
+          addSys('Добавлен прямой поток');
+        } else {
+          addSys('Загружен прямой поток');
+        }
+      }
+
+      // External webpage card
+      function loadExternalPage(url, fromRemote = false) {
+        stopHeartbeat();
+        stopScreen(false);
+        destroyYouTube();
+        destroyHtmlVideo();
+        source = { type: 'external', url, externalUrl: url, ytId: '', name: '' };
+        $('#mediaUrlInput').value = url;
+        let host = url;
+        try { host = new URL(url).hostname.replace(/^www\./, ''); } catch {}
+        setPlaybackToolsVisible(false);
+        setSyncUI('', 'Внешняя страница');
+        showStageCard({
+          title: host,
+          desc: 'Внешняя страница открывается в отдельной вкладке браузера.',
+          actions: [
+            { label: 'Открыть страницу', primary: true, onClick: () => window.open(url, '_blank', 'noopener,noreferrer') },
+            { label: 'Попробовать как поток', onClick: () => loadDirectStream(url, 'hls', false) }
+          ]
+        });
+        if (!fromRemote) {
+          broadcast({ type: 'media_load', kind: 'external', url });
+          addSys('Добавлена ссылка: ' + host);
+        } else {
+          addSys('Получена ссылка: ' + host);
+        }
+      }
+
+      // Local file playback
+      function loadLocalFile(file) {
+        if (!file) return;
+        stopScreen(false);
+        destroyYouTube();
+        destroyHtmlVideo();
+        source = { type: 'file', url: '', externalUrl: '', ytId: '', name: file.name };
+        localObjectUrl = URL.createObjectURL(file);
+        const video = $('#htmlVideo');
+        video.src = localObjectUrl;
+        hideAllStageViews();
+        $('#videoSlot').classList.add('visible');
+        setPlaybackToolsVisible(true);
+        setSyncUI('', 'Локальный файл');
+        updatePlayPauseBtn(false);
+
+        localFileMeta = { name: file.name, size: file.size, duration: 0 };
+        updateFileInfo();
+
+        video.addEventListener('loadedmetadata', () => {
+          if (localFileMeta) localFileMeta.duration = video.duration || 0;
+          updateFileInfo();
+          broadcast({ type: 'file_meta', ...localFileMeta });
+          addSys('Файл готов: ' + file.name);
+        }, { once: true });
+
+        startHeartbeat();
+        switchTab('file');
+      }
+
+      function updateFileInfo() {
+        const el = $('#fileInfo');
+        el.innerHTML = '';
+        if (!localFileMeta && !peerFileMeta) {
+          el.textContent = 'Файл не загружается в сеть — воспроизведение идёт локально у каждого.';
+          return;
+        }
+        if (localFileMeta) {
+          const strong = document.createElement('strong');
+          strong.textContent = localFileMeta.name;
+          el.appendChild(strong);
+          const extra = [];
+          if (localFileMeta.duration > 0) extra.push(formatTime(localFileMeta.duration));
+          if (peerFileMeta) {
+            const durDiff = Math.abs((peerFileMeta.duration || 0) - (localFileMeta.duration || 0));
+            if (peerFileMeta.size !== localFileMeta.size && durDiff > 2) {
+              extra.push('файлы отличаются');
+            } else {
+              extra.push('файлы совпали');
+            }
+          }
+          if (extra.length) el.appendChild(document.createTextNode(' · ' + extra.join(' · ')));
+        } else if (peerFileMeta) {
+          el.textContent = 'У второго участника выбран файл: ' + peerFileMeta.name;
+        }
+      }
+
+      // Bind HTML5 video events once
+      const htmlVideo = $('#htmlVideo');
+      htmlVideo.addEventListener('play', () => {
+        updatePlayPauseBtn(true);
+        if (isGuarded() || (source.type !== 'stream' && source.type !== 'file')) return;
+        const t = htmlVideo.currentTime;
+        setSyncUI('ok', 'Воспроизведение · ' + formatTime(t));
+        broadcast({ type: 'media_state', kind: source.type, state: 'play', time: t });
+      });
+
+      htmlVideo.addEventListener('pause', () => {
+        updatePlayPauseBtn(false);
+        if (isGuarded() || htmlVideo.ended || (source.type !== 'stream' && source.type !== 'file')) return;
+        const t = htmlVideo.currentTime;
+        setSyncUI('', 'Пауза · ' + formatTime(t));
+        broadcast({ type: 'media_state', kind: source.type, state: 'pause', time: t });
+      });
+
+      htmlVideo.addEventListener('seeked', () => {
+        if (isGuarded() || (source.type !== 'stream' && source.type !== 'file')) return;
+        clearTimeout(seekDebounce);
+        seekDebounce = setTimeout(() => {
+          broadcast({
+            type: 'media_state',
+            kind: source.type,
+            state: htmlVideo.paused ? 'pause' : 'play',
+            time: htmlVideo.currentTime
+          });
+        }, 250);
+      });
+
+      // Screen Share (WebRTC via Supabase broadcast signaling)
+      const canShareScreen = Boolean(navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia);
+      if (!canShareScreen) {
+        $('#shareScreenBtn').disabled = true;
+        $('#shareScreenBtn').style.opacity = '0.5';
+        $('#screenHint').textContent = 'Запуск доступен с компьютера. Смотреть можно с любого устройства.';
+      }
+
+      function closePeerConnection() {
+        if (pc) {
+          try { pc.close(); } catch {}
+          pc = null;
+        }
+        iceQueue = [];
+      }
+
+      function makePeerConnection() {
+        closePeerConnection();
+        pc = new RTCPeerConnection(RTC_CONFIG);
+
+        pc.onicecandidate = (e) => {
+          if (e.candidate) broadcast({ type: 'rtc', step: 'ice', candidate: e.candidate });
+        };
+
+        pc.ontrack = (e) => {
+          const sv = $('#screenVideo');
+          const stream = e.streams && e.streams[0] ? e.streams[0] : new MediaStream([e.track]);
+          sv.srcObject = stream;
+          sv.muted = false;
+          hideAllStageViews();
+          $('#screenSlot').classList.add('visible');
+          $('#liveBadge').classList.add('visible');
+          setPlaybackToolsVisible(false);
+          setSyncUI('ok', 'Прямая трансляция');
+          sv.play().catch(() => {
+            sv.muted = true;
+            sv.play().catch(() => {});
+            showUnlock(() => {
+              sv.muted = false;
+              sv.play().catch(() => {});
+              $('#unlockBtn').classList.remove('visible');
+            });
+            $('#unlockBtn').textContent = 'Включить звук';
+          });
+        };
+
+        pc.onconnectionstatechange = () => {
+          if (!pc) return;
+          if (pc.connectionState === 'connected') {
+            setSyncUI('ok', isBroadcaster ? 'Вы транслируете' : 'Прямая трансляция');
+          } else if (pc.connectionState === 'failed' || pc.connectionState === 'disconnected') {
+            setSyncUI('warn', 'Переподключение…');
+          }
+        };
+
+        return pc;
+      }
+
+      async function createAndSendOffer() {
+        if (!localScreenStream || !currentPeer) return;
+        const conn = makePeerConnection();
+        localScreenStream.getTracks().forEach((track) => conn.addTrack(track, localScreenStream));
+        try {
+          const offer = await conn.createOffer();
+          await conn.setLocalDescription(offer);
+          broadcast({ type: 'rtc', step: 'offer', sdp: offer });
+        } catch {
+          toast('Не удалось начать соединение');
+        }
+      }
+
+      async function startScreenShare() {
+        if (!canShareScreen) return;
+        if (!isSubscribed) {
+          toast('Сначала подключите Supabase в настройках');
+          openSettings();
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getDisplayMedia({
+            video: { cursor: 'always' },
+            audio: true
+          });
+          stopHeartbeat();
+          destroyYouTube();
+          destroyHtmlVideo();
+          localScreenStream = stream;
+          isBroadcaster = true;
+          source = { type: 'screen', url: '', externalUrl: '', ytId: '', name: 'Экран' };
+
+          const sv = $('#screenVideo');
+          sv.srcObject = stream;
+          sv.muted = true;
+          hideAllStageViews();
+          $('#screenSlot').classList.add('visible');
+          $('#liveBadge').classList.add('visible');
+          setPlaybackToolsVisible(false);
+          $('#shareScreenBtn').style.display = 'none';
+          $('#stopScreenBtn').style.display = 'inline-flex';
+          setSyncUI('ok', currentPeer ? 'Подключение трансляции…' : 'Ожидание второго участника');
+
+          stream.getVideoTracks()[0].addEventListener('ended', () => stopScreen(true));
+
+          if (currentPeer) {
+            await createAndSendOffer();
+          }
+          addSys('Трансляция экрана запущена');
+        } catch {
+          toast('Показ экрана отменён');
+        }
+      }
+
+      function stopScreen(notify = true) {
+        const hadScreen = Boolean(localScreenStream || isBroadcaster || $('#screenSlot').classList.contains('visible'));
+        if (localScreenStream) {
+          localScreenStream.getTracks().forEach((t) => { try { t.stop(); } catch {} });
+          localScreenStream = null;
+        }
+        closePeerConnection();
+        const sv = $('#screenVideo');
+        if (sv.srcObject) {
+          sv.srcObject = null;
+        }
+        isBroadcaster = false;
+        $('#shareScreenBtn').style.display = 'inline-flex';
+        $('#stopScreenBtn').style.display = 'none';
+        $('#liveBadge').classList.remove('visible');
+        $('#unlockBtn').textContent = 'Нажмите для запуска';
+        if (hadScreen && source.type === 'screen') {
+          source = { type: 'none', url: '', externalUrl: '', ytId: '', name: '' };
+          showStageEmpty();
+        }
+        if (notify && hadScreen) {
+          broadcast({ type: 'rtc', step: 'stop' });
+          addSys('Трансляция завершена');
+        }
+      }
+
+      async function handleRtc(payload) {
+        if (payload.step === 'stop') {
+          stopScreen(false);
+          toast('Трансляция завершена');
+          return;
+        }
+        if (payload.step === 'offer') {
+          if (isBroadcaster) return;
+          stopHeartbeat();
+          destroyYouTube();
+          destroyHtmlVideo();
+          source = { type: 'screen', url: '', externalUrl: '', ytId: '', name: 'Экран' };
+          const conn = makePeerConnection();
+          try {
+            await conn.setRemoteDescription(new RTCSessionDescription(payload.sdp));
+            for (const c of iceQueue) await conn.addIceCandidate(new RTCIceCandidate(c)).catch(() => {});
+            iceQueue = [];
+            const answer = await conn.createAnswer();
+            await conn.setLocalDescription(answer);
+            broadcast({ type: 'rtc', step: 'answer', sdp: answer });
+          } catch {}
+          return;
+        }
+        if (payload.step === 'answer') {
+          if (!pc || !isBroadcaster) return;
+          try {
+            await pc.setRemoteDescription(new RTCSessionDescription(payload.sdp));
+            for (const c of iceQueue) await pc.addIceCandidate(new RTCIceCandidate(c)).catch(() => {});
+            iceQueue = [];
+          } catch {}
+          return;
+        }
+        if (payload.step === 'ice' && payload.candidate) {
+          if (pc && pc.remoteDescription) {
+            await pc.addIceCandidate(new RTCIceCandidate(payload.candidate)).catch(() => {});
+          } else {
+            iceQueue.push(payload.candidate);
+          }
+        }
+      }
+
+      // Apply incoming remote sync/media events
+      function getCurrentMediaState() {
+        if (source.type === 'youtube' && ytReady && ytPlayer) {
+          try {
+            return {
+              kind: 'youtube',
+              url: source.url,
+              ytId: source.ytId,
+              time: ytPlayer.getCurrentTime(),
+              playing: ytPlayer.getPlayerState() === 1
+            };
+          } catch {}
+        }
+        if (source.type === 'stream') {
+          const v = $('#htmlVideo');
+          return {
+            kind: 'stream',
+            url: source.url,
+            time: v.currentTime || 0,
+            playing: !v.paused && !v.ended
+          };
+        }
+        if (source.type === 'external') {
+          return { kind: 'external', url: source.url };
+        }
+        if (source.type === 'file' && localFileMeta) {
+          return { kind: 'file_meta', meta: localFileMeta };
+        }
+        return null;
+      }
+
+      function applyMediaState(kind, state, time) {
+        const t = Math.max(0, Number(time) || 0);
+        if (kind === 'youtube' && source.type === 'youtube' && ytReady && ytPlayer) {
+          setGuard(900);
+          const cur = ytPlayer.getCurrentTime();
+          if (Math.abs(cur - t) > 1.2) ytPlayer.seekTo(t, true);
+          if (state === 'play') {
+            ytPlayer.playVideo();
+            setSyncUI('ok', 'Воспроизведение · ' + formatTime(t));
+            updatePlayPauseBtn(true);
+          } else if (state === 'pause') {
+            ytPlayer.pauseVideo();
+            setSyncUI('', 'Пауза · ' + formatTime(t));
+            updatePlayPauseBtn(false);
+            addSys('Пауза · ' + formatTime(t));
+          }
+        } else if ((kind === 'stream' || kind === 'file') && source.type === kind) {
+          const v = $('#htmlVideo');
+          setGuard(900);
+          if (Math.abs((v.currentTime || 0) - t) > 1.2) v.currentTime = t;
+          if (state === 'play') {
+            v.play().catch(() => showUnlock(() => {
+              v.play().catch(() => {});
+              $('#unlockBtn').classList.remove('visible');
+            }));
+            setSyncUI('ok', 'Воспроизведение · ' + formatTime(t));
+            updatePlayPauseBtn(true);
+          } else if (state === 'pause') {
+            v.pause();
+            setSyncUI('', 'Пауза · ' + formatTime(t));
+            updatePlayPauseBtn(false);
+          }
+        }
+      }
+
+      function handleBroadcast(payload) {
+        if (!payload || payload.from === clientId || roomFull) return;
+
+        switch (payload.type) {
+          case 'chat':
+            addMessage(payload.from, payload.name || 'Участник', payload.text || '', false);
+            if (document.hidden) {
+              unreadCount++;
+              document.title = `(${unreadCount}) Twino`;
+              playChime();
+            }
+            break;
+
+          case 'reaction':
+            spawnReaction(payload.emoji || '❤️');
+            break;
+
+          case 'media_load':
+            if (payload.kind === 'youtube' && payload.ytId && isHttpUrl(payload.url)) {
+              loadYouTube(payload.url, payload.ytId, payload.start || 0, true);
+            } else if (payload.kind === 'stream' && isHttpUrl(payload.url)) {
+              loadDirectStream(payload.url, payload.streamKind || null, true);
+            } else if (payload.kind === 'external' && isHttpUrl(payload.url)) {
+              loadExternalPage(payload.url, true);
+            }
+            break;
+
+          case 'media_state':
+            applyMediaState(payload.kind, payload.state, payload.time);
+            break;
+
+          case 'tick':
+            if (isGuarded()) return;
+            if (payload.kind === 'youtube' && source.type === 'youtube' && ytReady && ytPlayer) {
+              try {
+                if (ytPlayer.getPlayerState() === 1 && Math.abs(ytPlayer.getCurrentTime() - payload.time) > DRIFT_THRESHOLD) {
+                  setGuard(800);
+                  ytPlayer.seekTo(payload.time, true);
+                }
+              } catch {}
+            } else if ((payload.kind === 'stream' || payload.kind === 'file') && source.type === payload.kind) {
+              const v = $('#htmlVideo');
+              if (!v.paused && Math.abs((v.currentTime || 0) - payload.time) > DRIFT_THRESHOLD) {
+                setGuard(800);
+                v.currentTime = payload.time;
+              }
+            }
+            break;
+
+          case 'clear_media':
+            resetAllMedia(false);
+            addSys('Источник убран');
+            break;
+
+          case 'file_meta':
+            peerFileMeta = { name: payload.name || '', size: payload.size || 0, duration: payload.duration || 0 };
+            updateFileInfo();
+            if (!localFileMeta) {
+              addSys('Участник выбрал файл: ' + (payload.name || 'видео'));
+            }
+            break;
+
+          case 'sync_state':
+            if (source.type !== 'none') return;
+            if (payload.kind === 'youtube' && payload.ytId && isHttpUrl(payload.url)) {
+              loadYouTube(payload.url, payload.ytId, 0, true, { time: payload.time, playing: payload.playing });
+            } else if (payload.kind === 'stream' && isHttpUrl(payload.url)) {
+              loadDirectStream(payload.url, null, true, { time: payload.time, playing: payload.playing });
+            } else if (payload.kind === 'external' && isHttpUrl(payload.url)) {
+              loadExternalPage(payload.url, true);
+            } else if (payload.kind === 'file_meta' && payload.meta) {
+              peerFileMeta = payload.meta;
+              updateFileInfo();
+            }
+            break;
+
+          case 'rtc':
+            handleRtc(payload);
+            break;
+        }
+      }
+
+      // Floating reaction animation
+      function spawnReaction(emoji) {
+        const layer = $('#reactionsLayer');
+        const el = document.createElement('span');
+        el.className = 'reaction-pop';
+        el.textContent = emoji;
+        const dx = (Math.random() * 52 - 26).toFixed(1) + 'px';
+        el.style.setProperty('--dx', dx);
+        el.style.right = (18 + Math.random() * 34).toFixed(0) + 'px';
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 1800);
+      }
+
+      // Chat rendering
+      function clearChatEmpty() {
+        const e = $('#chatEmpty');
+        if (e) e.remove();
+      }
+
+      function addSys(text) {
+        clearChatEmpty();
+        lastSenderId = null;
+        const el = document.createElement('div');
+        el.className = 'sys-line';
+        el.textContent = text;
+        const box = $('#messages');
+        box.appendChild(el);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function addMessage(senderId, author, text, isSelf) {
+        if (!text) return;
+        clearChatEmpty();
+        const box = $('#messages');
+        const nearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 80;
+        const now = Date.now();
+        const canGroup = senderId === lastSenderId && (now - lastMsgTs) < 120000 && box.lastElementChild && box.lastElementChild.classList.contains('msg-group');
+
+        if (canGroup) {
+          const b = document.createElement('div');
+          b.className = 'msg-bubble';
+          b.textContent = text;
+          box.lastElementChild.appendChild(b);
+        } else {
+          const g = document.createElement('div');
+          g.className = 'msg-group' + (isSelf ? ' self' : '') + (box.children.length === 0 ? ' first' : '');
+          const meta = document.createElement('div');
+          meta.className = 'msg-meta';
+          const nameEl = document.createElement('strong');
+          nameEl.textContent = author;
+          const timeEl = document.createElement('span');
+          timeEl.textContent = clockTime();
+          meta.append(nameEl, timeEl);
+          const b = document.createElement('div');
+          b.className = 'msg-bubble';
+          b.textContent = text;
+          g.append(meta, b);
+          box.appendChild(g);
+        }
+
+        lastSenderId = senderId;
+        lastMsgTs = now;
+        if (isSelf || nearBottom) box.scrollTop = box.scrollHeight;
+      }
+
+      // Supabase Presence & Connection
+      function handlePresenceSync() {
+        if (!channel || roomFull) return;
+        const state = channel.presenceState();
+        const members = [];
+        for (const key of Object.keys(state)) {
+          const metas = state[key];
+          if (!Array.isArray(metas) || !metas.length) continue;
+          let earliest = metas[0];
+          for (let i = 1; i < metas.length; i++) {
+            if ((metas[i].joinedAt || 0) < (earliest.joinedAt || 0)) earliest = metas[i];
+          }
+          members.push({
+            key,
+            name: earliest.name || 'Участник',
+            joinedAt: earliest.joinedAt || 0
+          });
+        }
+
+        members.sort((a, b) => (a.joinedAt - b.joinedAt) || a.key.localeCompare(b.key));
+        const myIndex = members.findIndex((m) => m.key === clientId);
+
+        if (myIndex >= MAX_USERS) {
+          roomFull = true;
+          $('#welcomeOverlay').classList.remove('open');
+          $('#settingsOverlay').classList.remove('open');
+          $('#fullOverlay').classList.add('open');
+          setConnUI('err', 'Заполнено');
+          disconnectSupabase();
+          return;
+        }
+
+        const allowed = members.slice(0, MAX_USERS);
+        const peer = allowed.find((m) => m.key !== clientId) || null;
+        const prevKey = lastPeerKey;
+
+        currentPeer = peer;
+        updateHeaderUI();
+
+        if (peer && peer.key !== prevKey) {
+          lastPeerKey = peer.key;
+          lastPeerName = peer.name;
+          addSys(`${peer.name} в сети`);
+          setSyncUI(source.type !== 'none' ? 'ok' : '', source.type !== 'none' ? 'Синхронно' : 'Без источника');
+
+          // Share current state to newcomer
+          const st = getCurrentMediaState();
+          if (st) {
+            setTimeout(() => broadcast({ type: 'sync_state', ...st }), 450);
+          }
+          if (isBroadcaster && localScreenStream) {
+            setTimeout(() => createAndSendOffer(), 550);
+          }
+        } else if (!peer && prevKey) {
+          addSys(`${lastPeerName || 'Участник'} не в сети`);
+          lastPeerKey = null;
+          lastPeerName = '';
+          if (source.type === 'screen' && !isBroadcaster) stopScreen(false);
+        } else if (peer && peer.name !== lastPeerName) {
+          lastPeerName = peer.name;
+        }
+      }
+
+      function disconnectSupabase() {
+        isSubscribed = false;
+        if (channel) {
+          try { channel.unsubscribe(); } catch {}
+          channel = null;
+        }
+        sb = null;
+      }
+
+      function connectSupabase() {
+        disconnectSupabase();
+        if (roomFull) return;
+
+        if (!cfg.url || !cfg.key) {
+          setConnUI('', 'Локально');
+          return;
+        }
+        if (isServiceRoleKey(cfg.key)) {
+          setConnUI('err', 'Нужен anon key');
+          toast('секретный ключ использовать нельзя');
+          return;
+        }
+        if (!window.supabase || !window.supabase.createClient) {
+          setConnUI('err', 'Нет библиотеки');
+          return;
+        }
+
+        setConnUI('warn', 'Подключение…');
+        try {
+          sb = window.supabase.createClient(cfg.url, cfg.key);
+          channel = sb.channel('twino-' + room, {
+            config: {
+              broadcast: { self: false },
+              presence: { key: clientId }
+            }
+          });
+
+          channel.on('broadcast', { event: 'twino' }, ({ payload }) => handleBroadcast(payload));
+          channel.on('presence', { event: 'sync' }, () => handlePresenceSync());
+
+          channel.subscribe(async (status) => {
+            if (status === 'SUBSCRIBED') {
+              isSubscribed = true;
+              setConnUI('ok', 'В сети');
+              await channel.track({ name: myRemoteName(), joinedAt });
+            } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+              isSubscribed = false;
+              setConnUI('err', 'Ошибка связи');
+            } else if (status === 'CLOSED') {
+              isSubscribed = false;
+              if (!roomFull) setConnUI('', 'Отключено');
+            }
+          });
+        } catch {
+          setConnUI('err', 'Ошибка настроек');
+        }
+      }
+
+      // Copy utility
+      async function copyText(text, msg) {
+        try {
+          await navigator.clipboard.writeText(text);
+          toast(msg);
+        } catch {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); toast(msg); } catch {}
+          ta.remove();
+        }
+      }
+
+      // Settings modal
+      function openSettings() {
+        $('#displayName').value = cfg.name;
+        $('#supabaseUrl').value = cfg.url;
+        $('#supabaseKey').value = cfg.key;
+        $('#glowToggle').checked = cfg.glow;
+        $('#soundToggle').checked = cfg.sound;
+        $('#settingsErr').classList.remove('visible');
+        $('#supabaseKey').type = 'password';
+        $('#settingsOverlay').classList.add('open');
+      }
+
+      function closeSettings() {
+        $('#settingsOverlay').classList.remove('open');
+      }
+
+      function applyGlow() {
+        document.body.setAttribute('data-glow', cfg.glow ? 'on' : 'off');
+      }
+
+      // Event bindings
+      $('#brandLink').addEventListener('click', (e) => {
+        e.preventDefault();
+        toast('Код комнаты: ' + room);
+      });
+
+      $('#roomCodeBtn').addEventListener('click', () => copyText(room, 'Код скопирован'));
+
+      $('#inviteBtn').addEventListener('click', async () => {
+        const url = location.href;
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'Twino', url });
+            return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+        }
+        copyText(url, 'Ссылка скопирована');
+      });
+
+      $('#theaterBtn').addEventListener('click', () => {
+        const on = document.body.classList.toggle('theater');
+        $('#theaterBtn').classList.toggle('active', on);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        if (tag === 'input' || tag === 'textarea') return;
+        if (e.key === 't' || e.key === 'T' || e.key === 'е' || e.key === 'Е') {
+          if (window.innerWidth > 900) {
+            const on = document.body.classList.toggle('theater');
+            $('#theaterBtn').classList.toggle('active', on);
+          }
+        } else if (e.key === 'Escape') {
+          closeSettings();
+        }
+      });
+
+      $('#settingsBtn').addEventListener('click', openSettings);
+      $('#connBtn').addEventListener('click', openSettings);
+      $('#closeSettingsBtn').addEventListener('click', closeSettings);
+      $('#cancelSettingsBtn').addEventListener('click', closeSettings);
+      $('#settingsOverlay').addEventListener('click', (e) => {
+        if (e.target === $('#settingsOverlay')) closeSettings();
+      });
+
+      $('#toggleKeyBtn').addEventListener('click', () => {
+        const inp = $('#supabaseKey');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      $('#resetCfgBtn').addEventListener('click', () => {
+        saveConfig({ name: cfg.name, url: '', key: '', glow: cfg.glow, sound: cfg.sound });
+        $('#supabaseUrl').value = '';
+        $('#supabaseKey').value = '';
+        disconnectSupabase();
+        currentPeer = null;
+        lastPeerKey = null;
+        updateHeaderUI();
+        setConnUI('', 'Локально');
+        toast('Подключение сброшено');
+      });
+
+      $('#settingsForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const errEl = $('#settingsErr');
+        errEl.classList.remove('visible');
+
+        const name = $('#displayName').value.trim().slice(0, 24);
+        const url = $('#supabaseUrl').value.trim();
+        const key = $('#supabaseKey').value.trim();
+        const glow = $('#glowToggle').checked;
+        const sound = $('#soundToggle').checked;
+
+        if ((url && !key) || (!url && key)) {
+          errEl.textContent = 'Укажите оба поля Supabase (URL и ключ) или оставьте оба пустыми.';
+          errEl.classList.add('visible');
+          return;
+        }
+        if (url && !isHttpUrl(url)) {
+          errEl.textContent = 'Некорректный формат Supabase URL.';
+          errEl.classList.add('visible');
+          return;
+        }
+        if (key && isServiceRoleKey(key)) {
+          errEl.textContent = 'Это секретный ключ. Используйте публичный anon / publishable key.';
+          errEl.classList.add('visible');
+          return;
+        }
+
+        const connChanged = url !== cfg.url || key !== cfg.key;
+        const nameChanged = name !== cfg.name;
+        saveConfig({ name, url, key, glow, sound });
+        applyGlow();
+        updateHeaderUI();
+        closeSettings();
+
+        if (connChanged) {
+          currentPeer = null;
+          lastPeerKey = null;
+          connectSupabase();
+        } else if (nameChanged && channel && isSubscribed) {
+          channel.track({ name: myRemoteName(), joinedAt }).catch(() => {});
+        }
+        toast('Сохранено');
+      });
+
+      // Welcome modal for shared link visitors without saved name
+      $('#welcomeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const n = $('#welcomeName').value.trim().slice(0, 24);
+        saveConfig({ ...cfg, name: n });
+        try { localStorage.setItem('twino-welcomed', '1'); } catch {}
+        updateHeaderUI();
+        $('#welcomeOverlay').classList.remove('open');
+        if (channel && isSubscribed) {
+          channel.track({ name: myRemoteName(), joinedAt }).catch(() => {});
+        }
+      });
+
+      // Room full button
+      $('#newRoomBtn').addEventListener('click', () => {
+        const next = genCode(6);
+        const p = new URLSearchParams();
+        p.set('room', next);
+        location.search = p.toString();
+      });
+
+      // Tabs & Quick tiles
+      $$('.tab').forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      $$('.tile').forEach((btn) => btn.addEventListener('click', () => {
+        const t = btn.dataset.pick;
+        switchTab(t);
+        if (t === 'file') $('#fileInput').click();
+        if (t === 'screen' && canShareScreen) startScreenShare();
+      }));
+
+      // Media link form
+      $('#linkRow').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = $('#mediaUrlInput').value.trim();
+        if (!raw) return;
+        const normalized = /^https?:\/\//i.test(raw) ? raw : 'https://' + raw;
+        if (!isHttpUrl(normalized)) {
+          toast('Проверьте ссылку');
+          return;
+        }
+        const yt = parseYouTube(normalized);
+        if (yt) {
+          loadYouTube(normalized, yt.id, yt.start, false);
+          return;
+        }
+        const streamKind = detectStreamKind(normalized);
+        if (streamKind) {
+          loadDirectStream(normalized, streamKind, false);
+          return;
+        }
+        loadExternalPage(normalized, false);
+      });
+
+      // File picker
+      $('#pickFileBtn').addEventListener('click', () => $('#fileInput').click());
+      $('#fileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) loadLocalFile(file);
+        e.target.value = '';
+      });
+
+      // Screen buttons
+      $('#shareScreenBtn').addEventListener('click', startScreenShare);
+      $('#stopScreenBtn').addEventListener('click', () => stopScreen(true));
+
+      // Playback bar controls
+      $('#playPauseBtn').addEventListener('click', () => {
+        if (source.type === 'youtube' && ytReady && ytPlayer) {
+          const st = ytPlayer.getPlayerState();
+          if (st === 1) ytPlayer.pauseVideo(); else ytPlayer.playVideo();
+        } else if (source.type === 'stream' || source.type === 'file') {
+          const v = $('#htmlVideo');
+          if (v.paused) v.play().catch(() => {}); else v.pause();
+        }
+      });
+
+      $('#syncNowBtn').addEventListener('click', () => {
+        if (source.type === 'youtube' && ytReady && ytPlayer) {
+          const t = ytPlayer.getCurrentTime();
+          const st = ytPlayer.getPlayerState() === 1 ? 'play' : 'pause';
+          broadcast({ type: 'media_state', kind: 'youtube', state: st, time: t });
+          toast('Время отправлено: ' + formatTime(t));
+        } else if (source.type === 'stream' || source.type === 'file') {
+          const v = $('#htmlVideo');
+          broadcast({ type: 'media_state', kind: source.type, state: v.paused ? 'pause' : 'play', time: v.currentTime || 0 });
+          toast('Время отправлено: ' + formatTime(v.currentTime || 0));
+        }
+      });
+
+      $('#clearMediaBtn').addEventListener('click', () => resetAllMedia(true));
+
+      $('#unlockBtn').addEventListener('click', () => {
+        if (pendingUnlockFn) pendingUnlockFn();
+      });
+
+      // Chat & reactions
+      $('#chatForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = $('#chatInput').value.trim();
+        if (!text) return;
+        addMessage(clientId, myLocalName(), text, true);
+        broadcast({ type: 'chat', name: myRemoteName(), text });
+        $('#chatInput').value = '';
+      });
+
+      $$('.react-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const emoji = btn.dataset.react;
+          spawnReaction(emoji);
+          broadcast({ type: 'reaction', emoji });
+        });
+      });
+
+      // Reset unread title when returning to tab
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && unreadCount > 0) {
+          unreadCount = 0;
+          document.title = 'Twino';
+        }
+      });
+
+      // Initial render
+      applyGlow();
+      updateHeaderUI();
+
+      // Show lightweight name prompt once if arriving via ?room= link
+      if (invitedRoom && !cfg.name && !localStorage.getItem('twino-welcomed')) {
+        $('#welcomeSub').textContent = 'Комната ' + room;
+        $('#welcomeOverlay').classList.add('open');
+        setTimeout(() => $('#welcomeName').focus(), 40);
+      }
+
+      if (params.get('video')) {
+        const v = params.get('video').trim();
+        if (isHttpUrl(v)) $('#mediaUrlInput').value = v;
+      }
+
+      connectSupabase();
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    })();
   </script>
 </body>
 </html>
