@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Twino</string>
+    <string name="title_activity_main">Twino</string>
+    <string name="package_name">com.adeljanie.twino</string>
+    <string name="custom_url_scheme">com.adeljanie.twino</string>
+</resources>
